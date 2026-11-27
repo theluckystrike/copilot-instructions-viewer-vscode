@@ -1,0 +1,320 @@
+{
+  "name": "zovo-copilot-instructions-viewer",
+  "displayName": "Copilot & AI Prompt Inspector",
+  "description": "Inspect copilot-instructions.md, *.instructions.md, *.prompt.md and .windsurfrules files in VS Code: frontmatter applyTo globs, section and rule breakdown, token budget, duplicate or conflicting directives and secret or prompt-injection warnings, offline.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/copilot-instructions-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/copilot-instructions-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/copilot-instructions-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "copilot",
+    "copilot-instructions",
+    "prompt",
+    "instructions",
+    "windsurfrules",
+    "ai",
+    "tokens",
+    "inspector"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-copinsp.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-copinsp.viewer",
+        "displayName": "Copilot & AI Prompt Inspector",
+        "selector": [
+          {
+            "filenamePattern": "copilot-instructions.md"
+          },
+          {
+            "filenamePattern": "*.instructions.md"
+          },
+          {
+            "filenamePattern": "*.prompt.md"
+          },
+          {
+            "filenamePattern": ".windsurfrules"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoCopinsp.openWith",
+        "title": "Open in Copilot & AI Prompt Inspector",
+        "category": "Copilot & AI Prompt Inspector",
+        "icon": "$(symbol-structure)"
+      },
+      {
+        "command": "zovoCopinsp.openSample",
+        "title": "Open the Sample AI Instructions File",
+        "category": "Copilot & AI Prompt Inspector"
+      },
+      {
+        "command": "zovoCopinsp.openWalkthrough",
+        "title": "Get Started",
+        "category": "Copilot & AI Prompt Inspector"
+      },
+      {
+        "command": "zovoCopinsp.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Copilot & AI Prompt Inspector"
+      },
+      {
+        "command": "zovoCopinsp.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Copilot & AI Prompt Inspector"
+      },
+      {
+        "command": "zovoCopinsp.auditPrompts",
+        "title": "Audit AI instructions and token budget (Pro, 1 free try)",
+        "category": "Copilot & AI Prompt Inspector"
+      },
+      {
+        "command": "zovoCopinsp.diffInstructions",
+        "title": "Compare two instruction or prompt files (Pro, 1 free try)",
+        "category": "Copilot & AI Prompt Inspector"
+      },
+      {
+        "command": "zovoCopinsp.exportTeamSpec",
+        "title": "Export normalized AI instructions spec (Pro, 1 free try)",
+        "category": "Copilot & AI Prompt Inspector"
+      },
+      {
+        "command": "zovoCopinsp.zovoPro.auditPrompts",
+        "title": "Zovo Pro: Audit AI instructions and token budget"
+      },
+      {
+        "command": "zovoCopinsp.zovoPro.diffInstructions",
+        "title": "Zovo Pro: Compare two instruction or prompt files"
+      },
+      {
+        "command": "zovoCopinsp.zovoPro.exportTeamSpec",
+        "title": "Zovo Pro: Export normalized AI instructions spec"
+      },
+      {
+        "command": "zovoCopinsp.zovoTitle.auditPrompts",
+        "title": "Zovo Pro: Audit AI instructions and token budget"
+      },
+      {
+        "command": "zovoCopinsp.zovoTitle.diffInstructions",
+        "title": "Zovo Pro: Compare two instruction or prompt files"
+      },
+      {
+        "command": "zovoCopinsp.zovoTitle.exportTeamSpec",
+        "title": "Zovo Pro: Export normalized AI instructions spec"
+      },
+      {
+        "command": "zovoCopinsp.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCopinsp.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCopinsp.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCopinsp.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCopinsp.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCopinsp.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCopinsp.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoCopinsp.zovoTitle.auditPrompts",
+          "when": "activeCustomEditorId == 'zovo-copinsp.viewer' && config.zovoCopinsp.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoCopinsp.zovoTitle.diffInstructions",
+          "when": "activeCustomEditorId == 'zovo-copinsp.viewer' && config.zovoCopinsp.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoCopinsp.zovoTitle.exportTeamSpec",
+          "when": "activeCustomEditorId == 'zovo-copinsp.viewer' && config.zovoCopinsp.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoCopinsp.openWith",
+          "when": "resourceFilename =~ /^(copilot-instructions\\.md|.*\\.instructions\\.md|.*\\.prompt\\.md|\\.windsurfrules)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoCopinsp.zovoPro.auditPrompts",
+          "when": "resourceFilename =~ /^(copilot-instructions\\.md|.*\\.instructions\\.md|.*\\.prompt\\.md|\\.windsurfrules)$/i && !explorerResourceIsFolder && config.zovoCopinsp.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoCopinsp.zovoPro.diffInstructions",
+          "when": "resourceFilename =~ /^(copilot-instructions\\.md|.*\\.instructions\\.md|.*\\.prompt\\.md|\\.windsurfrules)$/i && !explorerResourceIsFolder && config.zovoCopinsp.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoCopinsp.zovoPro.exportTeamSpec",
+          "when": "resourceFilename =~ /^(copilot-instructions\\.md|.*\\.instructions\\.md|.*\\.prompt\\.md|\\.windsurfrules)$/i && !explorerResourceIsFolder && config.zovoCopinsp.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoCopinsp.auditPrompts",
+          "when": "config.zovoCopinsp.showProTools"
+        },
+        {
+          "command": "zovoCopinsp.diffInstructions",
+          "when": "config.zovoCopinsp.showProTools"
+        },
+        {
+          "command": "zovoCopinsp.exportTeamSpec",
+          "when": "config.zovoCopinsp.showProTools"
+        },
+        {
+          "command": "zovoCopinsp.zovoPro.auditPrompts",
+          "when": "false"
+        },
+        {
+          "command": "zovoCopinsp.zovoPro.diffInstructions",
+          "when": "false"
+        },
+        {
+          "command": "zovoCopinsp.zovoPro.exportTeamSpec",
+          "when": "false"
+        },
+        {
+          "command": "zovoCopinsp.zovoTitle.auditPrompts",
+          "when": "false"
+        },
+        {
+          "command": "zovoCopinsp.zovoTitle.diffInstructions",
+          "when": "false"
+        },
+        {
+          "command": "zovoCopinsp.zovoTitle.exportTeamSpec",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Copilot & AI Prompt Inspector",
+      "properties": {
+        "zovoCopinsp.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Files up to this size open in Copilot & AI Prompt Inspector."
+        },
+        "zovoCopinsp.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Sections and rules shown on one page."
+        },
+        "zovoCopinsp.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (token-budget audit, file diff and team spec export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoCopinsp.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 instruction or prompt files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoCopinsp.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.copinsp.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoCopinsp.start",
+        "title": "Get started with Copilot & AI Prompt Inspector",
+        "description": "Inspect copilot-instructions.md, *.instructions.md, *.prompt.md and .windsurfrules files in VS Code offline.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open an AI instructions or prompt file",
+            "description": "Click any copilot-instructions.md, *.instructions.md, *.prompt.md or .windsurfrules file in the Explorer, or run Open in Copilot & AI Prompt Inspector.\n[Open the sample AI instructions file](command:zovoCopinsp.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "An AI instructions file open in the inspector showing frontmatter applyTo globs, section token budgets, parsed rules and security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoCopinsp.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
